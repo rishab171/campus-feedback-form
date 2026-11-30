@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Feedback</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <div class="header">
+        <span class="badge">Campus Portal</span>
+        <h1>Campus Feedback</h1>
+        <p>Share your feedback to help us improve the campus experience.</p>
+      </div>
+
+      <form id="feedbackForm" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Enter your name" maxlength="60">
+          <small class="error" id="nameError"></small>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="name@example.com" maxlength="100">
+          <small class="error" id="emailError"></small>
+        </div>
+
+        <div class="field">
+          <label for="feedback">Feedback</label>
+          <textarea id="feedback" name="feedback" rows="5"
+            placeholder="Enter your feedback (10-300 characters)"
+            maxlength="300"></textarea>
+          <div class="meta">
+            <small class="error" id="feedbackError"></small>
+            <small id="counter">0 / 300</small>
+          </div>
+        </div>
+
+        <button type="submit">Submit Feedback</button>
+      </form>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+
+      <section id="resultCard" class="result-card" hidden>
+        <h2>Submitted Feedback</h2>
+        <p><strong>Name:</strong> <span id="safeName"></span></p>
+        <p><strong>Email:</strong> <span id="safeEmail"></span></p>
+        <p><strong>Feedback:</strong></p>
+        <div id="safeFeedback" class="feedback-output"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
